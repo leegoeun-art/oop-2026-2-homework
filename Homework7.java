@@ -1,56 +1,82 @@
-abstract class Printer {
-    protected String model;          // 모델명
-    protected int printedCount;      // 지금까지 출력한 장수
-    protected int availableCount;    // 앞으로 출력할 수 있는 장수
+class Computer {
+    private String cpu;
+    private String memory;
+    private String hd;
+    private String color;
+    private String power;
 
-    public Printer(String model, int availableCount) {
-        this.model = model;
-        this.availableCount = availableCount;
-        this.printedCount = 0;
+    public Computer(String cpu, String memory, String hd, String color, String power) {
+        this.cpu = cpu;
+        this.memory = memory;
+        this.hd = hd;
+        this.color = color;
+        this.power = power;
     }
 
-    public abstract boolean print();
-}
-
-class InkjetPrinter extends Printer {
-    public InkjetPrinter(String model, int availableCount) {
-        super(model, availableCount);
+    public void turnOn() {
+        System.out.println("Turning on the computer.");
     }
 
-    @Override
-    public boolean print() {
-        if (availableCount == 0) {
-            System.out.println(model + ": " + (printedCount + 1) + "매째 인쇄 실패 - 잉크 부족.");
-            return false;
-        }
-        printedCount++;
-        availableCount--;
-        return true;
+    public void printInfo() {
+        System.out.println("The spec of the computer");
+        System.out.println("  CPU: " + cpu);
+        System.out.println("  Memory: " + memory);
+        System.out.println("  HDD: " + hd);
+        System.out.println("  Color: " + color);
+        System.out.println("  Power: " + power);
     }
 }
 
-class LaserPrinter extends Printer {
-    public LaserPrinter(String model, int availableCount) {
-        super(model, availableCount);
+class Monitor {
+    private String monitorSize;
+    private String color;
+    private String power;
+
+    public Monitor(String monitorSize, String color, String power) {
+        this.monitorSize = monitorSize;
+        this.color = color;
+        this.power = power;
     }
 
-    @Override
-    public boolean print() {
-        if (availableCount == 0) {
-            System.out.println(model + ": " + (printedCount + 1) + "매째 인쇄 실패 - 토너 부족.");
-            return false;
-        }
-        printedCount++;
-        availableCount--;
-        return true;
+    public void turnOn() {
+        System.out.println("Turning on the monitor.");
+    }
+
+    public void printInfo() {
+        System.out.println("The spec of the monitor");
+        System.out.println("  Size: " + monitorSize);
+        System.out.println("  Color: " + color);
+        System.out.println("  Power: " + power);
     }
 }
 
-public class Homework7 {
+class PersonalComputer {
+    private Computer computer;
+    private Monitor monitor;
+
+    public PersonalComputer(Computer computer, Monitor monitor) {
+        this.computer = computer;
+        this.monitor = monitor;
+    }
+
+    public void turnOn() {
+        computer.turnOn();
+        monitor.turnOn();
+    }
+
+    public void printInfo() {
+        computer.printInfo();
+        monitor.printInfo();
+    }
+}
+
+public class Homework5 {
     public static void main(String[] args) {
-        InkjetPrinter inkjet = new InkjetPrinter("Brother DCP-T730DW", 7500);
-        LaserPrinter laser = new LaserPrinter("Canon MFC643Cdw", 1500);
-        while (inkjet.print());
-        while (laser.print());
+        Computer myCom = new Computer("Core i7", "16GB", "2TB", "White", "500W");
+        Monitor myMonitor = new Monitor("24 inch", "Black", "45W");
+
+        PersonalComputer myPc = new PersonalComputer(myCom, myMonitor);
+        myPc.turnOn();
+        myPc.printInfo();
     }
 }
