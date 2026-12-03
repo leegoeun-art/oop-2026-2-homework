@@ -1,44 +1,82 @@
-class Course {
-    protected String code;
-    protected String name;
+class Computer {
+    private String cpu;
+    private String memory;
+    private String hd;
+    private String color;
+    private String power;
 
-    public Course(String code, String name) {
-        this.code = code;
-        this.name = name;
+    public Computer(String cpu, String memory, String hd, String color, String power) {
+        this.cpu = cpu;
+        this.memory = memory;
+        this.hd = hd;
+        this.color = color;
+        this.power = power;
     }
 
-    public String getCode() { return code; }
-    public String getName() { return name; }
-}
-
-class OnlineCourse extends Course {
-    public OnlineCourse(String code, String name) {
-        super(code, name);
+    public void turnOn() {
+        System.out.println("Turning on the computer.");
     }
 
-    @Override
-    public String toString() {
-        return "Code: " + code + ", Name: " + name + ", Type: Online";
-    }
-}
-
-class OfflineCourse extends Course {
-    public OfflineCourse(String code, String name) {
-        super(code, name);
-    }
-
-    @Override
-    public String toString() {
-        return "Code: " + code + ", Name: " + name + ", Type: Offline";
+    public void printInfo() {
+        System.out.println("The spec of the computer");
+        System.out.println("  CPU: " + cpu);
+        System.out.println("  Memory: " + memory);
+        System.out.println("  HDD: " + hd);
+        System.out.println("  Color: " + color);
+        System.out.println("  Power: " + power);
     }
 }
 
-public class Homework6
-{
+class Monitor {
+    private String monitorSize;
+    private String color;
+    private String power;
+
+    public Monitor(String monitorSize, String color, String power) {
+        this.monitorSize = monitorSize;
+        this.color = color;
+        this.power = power;
+    }
+
+    public void turnOn() {
+        System.out.println("Turning on the monitor.");
+    }
+
+    public void printInfo() {
+        System.out.println("The spec of the monitor");
+        System.out.println("  Size: " + monitorSize);
+        System.out.println("  Color: " + color);
+        System.out.println("  Power: " + power);
+    }
+}
+
+class PersonalComputer {
+    private Computer computer;
+    private Monitor monitor;
+
+    public PersonalComputer(Computer computer, Monitor monitor) {
+        this.computer = computer;
+        this.monitor = monitor;
+    }
+
+    public void turnOn() {
+        computer.turnOn();
+        monitor.turnOn();
+    }
+
+    public void printInfo() {
+        computer.printInfo();
+        monitor.printInfo();
+    }
+}
+
+public class Homework5 {
     public static void main(String[] args) {
-        OfflineCourse course1 = new OfflineCourse("HAEA9201", "Object Oriented Programming");
-        OnlineCourse course2 = new OnlineCourse("HAFL0012", "C Programming 1");
-        System.out.println(course1);
-        System.out.println(course2);
+        Computer myCom = new Computer("Core i7", "16GB", "2TB", "White", "500W");
+        Monitor myMonitor = new Monitor("24 inch", "Black", "45W");
+
+        PersonalComputer myPc = new PersonalComputer(myCom, myMonitor);
+        myPc.turnOn();
+        myPc.printInfo();
     }
 }
