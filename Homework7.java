@@ -1,48 +1,47 @@
 abstract class Printer {
-    protected String model;          // 모델명
-    protected int printedCount;      // 지금까지 출력한 장수
-    protected int availableCount;    // 앞으로 출력할 수 있는 장수
+    String model;
+    int printedCount, availableCount;
 
-    public Printer(String model, int availableCount) {
+    Printer(String model, int availableCount) {
         this.model = model;
-        this.availableCount = availableCount;
         this.printedCount = 0;
+        this.availableCount = availableCount;
     }
 
-    public abstract boolean print();
+    abstract boolean print();
 }
 
 class InkjetPrinter extends Printer {
-    public InkjetPrinter(String model, int availableCount) {
+    InkjetPrinter(String model, int availableCount) {
         super(model, availableCount);
     }
 
-    @Override
     public boolean print() {
-        if (availableCount == 0) {
+        if (availableCount > 0) {
+            this.printedCount++;
+            this.availableCount--;
+            return true;
+        } else {
             System.out.println(model + ": " + (printedCount + 1) + "매째 인쇄 실패 - 잉크 부족.");
             return false;
         }
-        printedCount++;
-        availableCount--;
-        return true;
     }
 }
 
 class LaserPrinter extends Printer {
-    public LaserPrinter(String model, int availableCount) {
+    LaserPrinter(String model, int availableCount) {
         super(model, availableCount);
     }
 
-    @Override
     public boolean print() {
-        if (availableCount == 0) {
+        if (availableCount > 0) {
+            this.printedCount++;
+            this.availableCount--;
+            return true;
+        } else {
             System.out.println(model + ": " + (printedCount + 1) + "매째 인쇄 실패 - 토너 부족.");
             return false;
         }
-        printedCount++;
-        availableCount--;
-        return true;
     }
 }
 
